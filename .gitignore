@@ -1,0 +1,17 @@
+/node_modules
+# Pictures and PDFs an admin uploads. On the VPS this folder is elsewhere
+# (UPLOAD_DIR). Either way it is not part of the code.
+/uploads
+/.next
+/out
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+# Ignore every .env variant (incl. .env.local, .env.local.bak, .env.production…)
+# but keep the committed template.
+.env*
+!.env.example
+*.bak
+next-env.d.ts
+/qa-out

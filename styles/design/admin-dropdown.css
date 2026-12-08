@@ -1,0 +1,57 @@
+/* Generated from assets/dropdown.css by scripts/design/scope-css.mjs. Scope: .pg-admin */
+/* Cohorts dropdown (assets/dropdown.js).
+   The button keeps the <select>'s own classes, so each page's field style (size, fill, focus ring, error ring) applies to it.
+   This file adds the inside of the button and the list. */
+.pg-admin .dd{position:relative;min-width:0}
+.pg-admin .dd>.dd-native{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+
+.pg-admin .dd .dd-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.pg-admin .dd .dd-btn:disabled{cursor:not-allowed;opacity:.55}
+.pg-admin .dd-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-admin .dd-btn.is-empty .dd-v{color:var(--muted,#5C5768);font-weight:500}
+.pg-admin .dd-chev{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sand,#F6EBDA);color:var(--ink,#1E1A2E);font-style:normal;transition:transform .35s var(--ease,cubic-bezier(.2,.8,.2,1)),background-color .2s,color .2s}
+.pg-admin .dd-chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pg-admin .dd .dd-btn:hover .dd-chev{background:#EEDFC8}
+.pg-admin .dd.open .dd-chev,.pg-admin .dd.open .dd-btn:hover .dd-chev{transform:rotate(180deg);background:var(--ink,#1E1A2E);color:var(--cream,#FFF7EC)}
+
+/* the list */
+.pg-admin .dd-list{position:absolute;z-index:60;top:calc(100% + 10px);left:0;min-width:100%;width:max-content;max-width:min(380px,calc(100vw - 24px));max-height:min(344px,56vh);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;
+  border:2px solid var(--ink,#1E1A2E);border-radius:20px;background:var(--cream,#FFF7EC);color:var(--ink,#1E1A2E);
+  box-shadow:0 6px 0 var(--ink,#1E1A2E),0 26px 44px -18px rgba(30,26,46,.38);
+  transform-origin:50% 0;transform:translate(var(--dd-x,0),-8px) scale(.97);opacity:0;visibility:hidden;
+  transition:opacity .14s,transform .2s var(--ease,cubic-bezier(.2,.8,.2,1)),visibility 0s .2s;scrollbar-width:thin}
+.pg-admin .dd-list.up{top:auto;bottom:calc(100% + 10px);transform-origin:50% 100%;transform:translate(var(--dd-x,0),8px) scale(.97)}
+.pg-admin .dd.open .dd-list{opacity:1;visibility:visible;transform:translate(var(--dd-x,0),0);transition:opacity .16s,transform .32s var(--ease,cubic-bezier(.2,.8,.2,1)),visibility 0s}
+
+/* groups (<optgroup>): a small heading over its options */
+.pg-admin .dd-grp,.pg-admin .dd-gl{list-style:none;margin:0;padding:0}
+.pg-admin .dd-grp+.dd-grp,.pg-admin .dd-grp+.dd-o,.pg-admin .dd-o+.dd-grp{margin-top:6px;padding-top:6px;box-shadow:0 -1.5px 0 rgba(30,26,46,.1)}
+.pg-admin .dd-g{padding:8px 14px 6px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#5C5768)}
+.pg-admin .dd-o{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 10px 10px 14px;border-radius:13px;font-weight:600;font-size:16px;line-height:1.25;cursor:pointer;transition:background-color .15s}
+.pg-admin .dd-o+.dd-o{margin-top:2px}
+.pg-admin .dd-t{white-space:nowrap}
+.pg-admin .dd-h{color:var(--muted,#5C5768);font-weight:500;font-size:14.5px;white-space:nowrap}
+.pg-admin .dd-tick{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-left:auto;border-radius:50%;background:var(--ink,#1E1A2E);color:var(--cream,#FFF7EC);font-style:normal;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pg-admin .dd-tick svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pg-admin .dd-o.is-active{background:var(--sand,#F6EBDA)}
+.pg-admin .dd-o[aria-selected="true"]{background:var(--mint,#2BD99F)}
+.pg-admin .dd-o[aria-selected="true"].is-active{box-shadow:inset 0 0 0 2px var(--ink,#1E1A2E)}
+.pg-admin .dd-o[aria-selected="true"] .dd-h{color:var(--ink,#1E1A2E)}
+.pg-admin .dd-o[aria-selected="true"] .dd-tick{opacity:1;transform:none}
+.pg-admin .dd-o[aria-disabled="true"]{opacity:.4;cursor:default;background:none}
+
+/* options arrive one after another */
+.pg-admin .dd.open .dd-o{animation:admin-dd-in .3s var(--ease,cubic-bezier(.2,.8,.2,1)) both;animation-delay:calc(min(var(--i,0),8) * 22ms)}
+@keyframes admin-dd-in{from{opacity:0;transform:translateY(-5px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .pg-admin .dd-list,.pg-admin .dd.open .dd-list,.pg-admin .dd-chev,.pg-admin .dd-tick{transition:none}
+  .pg-admin .dd.open .dd-o{animation:none}
+}
+
+/* a closed list takes no room: otherwise a dropdown near the right edge makes the page wider than the screen (tablet, Members).
+   It fades in when it opens. */
+.pg-admin .dd:not(.open) .dd-list{display:none}
+.pg-admin .dd.open .dd-list{animation:admin-dd-in .18s ease-out}
+@keyframes admin-dd-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){ .pg-admin .dd.open .dd-list{animation:none} }

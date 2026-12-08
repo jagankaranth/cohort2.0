@@ -1,0 +1,434 @@
+/* Generated from website/login-chat-poster.html by scripts/design/scope-css.mjs. Scope: .pg-login */
+
+/* One idea: logging in is a short conversation with Bubble.
+   Bubble asks one thing at a time, you answer, and it works out whether you're new. */
+.pg-login{--ink:#1E1A2E;--cream:#FFF7EC;--sand:#F6EBDA;--mint:#2BD99F;--tom:#FF5A36;--grape:#6B4FF5;--sun:#FFC83D;--muted:#6A6577;--err:#B4321A;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.45,.5,1);--col:940px;--gut:max(16px,calc((100% - var(--col))/2))}
+:where(.pg-login) *{box-sizing:border-box;margin:0;padding:0}
+html:has(.pg-login){-webkit-text-size-adjust:100%}
+.pg-login{--bg:var(--mint);--fg:var(--ink);background:var(--paint,var(--mint));color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;transition:color .8s var(--ease)}
+.pg-login[data-bg=grape]{--bg:var(--grape);--fg:var(--cream)}
+.pg-login[data-bg=sun]{--bg:var(--sun);--fg:var(--ink)}
+.pg-login a{color:inherit}
+.pg-login button,.pg-login input,.pg-login select{font:inherit;color:inherit}
+.pg-login svg{display:block}
+.pg-login [hidden]{display:none!important}
+.pg-login :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pg-login[data-bg=grape] :focus-visible{outline-color:var(--cream)}
+
+.pg-login .app{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;height:100dvh}
+.pg-login .top{grid-row:1}.pg-login .strip{grid-row:2}.pg-login .thread{grid-row:3}.pg-login .composer{grid-row:4}
+
+/* LOOK B · outlined: comic speech balloons with an ink outline and a hard shadow */
+.pg-login[data-look=b] .msg.bot .b{box-shadow:inset 0 0 0 3px var(--ink);filter:drop-shadow(6px 6px 0 var(--ink))}
+.pg-login[data-look=b] .msg.bot:not(.current) .b{box-shadow:inset 0 0 0 2.5px var(--ink);filter:drop-shadow(4px 4px 0 var(--ink))}
+.pg-login[data-look=b] .msg.bot .tail path{stroke-width:0}
+.pg-login[data-look=b] .msg.bot .tail .to{display:block;fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+.pg-login[data-look=b] .msg.you .b{filter:drop-shadow(4px 4px 0 rgba(30,26,46,.28))}
+.pg-login[data-look=b] .field{box-shadow:inset 0 0 0 3px var(--ink),6px 6px 0 var(--ink);transition:box-shadow .2s,transform .2s var(--ease)}
+.pg-login[data-look=b] .field:focus-within{box-shadow:inset 0 0 0 3px var(--ink),8px 8px 0 var(--ink);transform:translate(-2px,-2px)}
+.pg-login[data-look=b] .pill:not(.ink){box-shadow:inset 0 0 0 2.5px var(--ink),4px 4px 0 var(--ink)}
+.pg-login[data-look=b] .pill:not(.ink):hover{transform:translate(-2px,-2px);box-shadow:inset 0 0 0 2.5px var(--ink),6px 6px 0 var(--ink)}
+.pg-login[data-look=b] .note{box-shadow:inset 0 0 0 2.5px var(--err)}
+.pg-login .tail .to{display:none}
+/* LOOK C · chat background: a quiet doodle wallpaper, like a chat app's */
+.pg-login[data-look=c] .app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%2830%2C26%2C46%2C.11%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-12%2041%2042%29%22%3E%3Crect%20x%3D%2222%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2227%22%20rx%3D%2212%22%2F%3E%3Cpath%20d%3D%22M31%2051l-3%209%209-9%22%2F%3E%3C%2Fg%3E%3Cpath%20transform%3D%22rotate%2814%20170%2044%29%22%20d%3D%22M170%2028v28l7-7%206%2012%205-2-6-12h10z%22%2F%3E%3Cg%20transform%3D%22rotate%28-10%20112%20120%29%22%3E%3Cpath%20d%3D%22M98%20108l14-7%2014%207-14%2027z%22%2F%3E%3Cpath%20d%3D%22M112%20101v15%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22119%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20transform%3D%22rotate%288%20250%20116%29%22%20d%3D%22M250%20102q2%2012%2014%2014q-12%202-14%2014q-2-12-14-14q12-2%2014-14z%22%2F%3E%3Cpath%20transform%3D%22rotate%28-8%2050%20200%29%22%20d%3D%22M20%20200q10-14%2020%200t20%200t20%200%22%2F%3E%3Cg%20transform%3D%22rotate%289%20190%20206%29%22%3E%3Cpath%20d%3D%22M176%20192h28v20l-8%208h-20z%22%2F%3E%3Cpath%20d%3D%22M204%20212h-8v8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22262%22%20r%3D%2211%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba%2830%2C26%2C46%2C.11%29%22%3E%3Cg%20transform%3D%22rotate%28-8%20108%20262%29%22%3E%3Cellipse%20cx%3D%22101%22%20cy%3D%22262%22%20rx%3D%223.6%22%20ry%3D%224.6%22%2F%3E%3Cellipse%20cx%3D%22115%22%20cy%3D%22262%22%20rx%3D%223.6%22%20ry%3D%224.6%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22262%22%20r%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:300px 300px}
+.pg-login[data-look=c][data-bg=grape] .app::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C247%2C236%2C.16%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-12%2041%2042%29%22%3E%3Crect%20x%3D%2222%22%20y%3D%2224%22%20width%3D%2238%22%20height%3D%2227%22%20rx%3D%2212%22%2F%3E%3Cpath%20d%3D%22M31%2051l-3%209%209-9%22%2F%3E%3C%2Fg%3E%3Cpath%20transform%3D%22rotate%2814%20170%2044%29%22%20d%3D%22M170%2028v28l7-7%206%2012%205-2-6-12h10z%22%2F%3E%3Cg%20transform%3D%22rotate%28-10%20112%20120%29%22%3E%3Cpath%20d%3D%22M98%20108l14-7%2014%207-14%2027z%22%2F%3E%3Cpath%20d%3D%22M112%20101v15%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22119%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20transform%3D%22rotate%288%20250%20116%29%22%20d%3D%22M250%20102q2%2012%2014%2014q-12%202-14%2014q-2-12-14-14q12-2%2014-14z%22%2F%3E%3Cpath%20transform%3D%22rotate%28-8%2050%20200%29%22%20d%3D%22M20%20200q10-14%2020%200t20%200t20%200%22%2F%3E%3Cg%20transform%3D%22rotate%289%20190%20206%29%22%3E%3Cpath%20d%3D%22M176%20192h28v20l-8%208h-20z%22%2F%3E%3Cpath%20d%3D%22M204%20212h-8v8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22262%22%20r%3D%2211%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba%28255%2C247%2C236%2C.16%29%22%3E%3Cg%20transform%3D%22rotate%28-8%20108%20262%29%22%3E%3Cellipse%20cx%3D%22101%22%20cy%3D%22262%22%20rx%3D%223.6%22%20ry%3D%224.6%22%2F%3E%3Cellipse%20cx%3D%22115%22%20cy%3D%22262%22%20rx%3D%223.6%22%20ry%3D%224.6%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22262%22%20r%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+/* SLIDES + CHAT. The left half shows one slide per step of the conversation.
+   Each slide has a picture of what its words say (drawn in the brand's colours and type), then the words. */
+.pg-login .poster{position:fixed;left:0;top:0;bottom:0;width:40vw;container-type:inline-size;z-index:1;isolation:isolate;display:flex;flex-direction:column;padding:clamp(24px,3vw,48px);color:var(--fg);transition:color .6s var(--ease)}
+.pg-login .poster::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(rgba(30,26,46,.07) 0 2px,transparent 2px 5px)}
+.pg-login .poster .lock .lf{fill:var(--cream);stroke:var(--cream)}
+.pg-login{--mark:var(--tom)}
+.pg-login[data-bg=grape]{--mark:var(--sun)}
+.pg-login .pstage{flex:1;min-height:0;display:grid;padding-top:clamp(12px,2svh,24px)}
+.pg-login .slide{grid-area:1/1;display:flex;flex-direction:column;min-height:0}
+.pg-login .slide.novis{justify-content:center}
+.pg-login .slide.novis .vis{display:none}
+.pg-login .vis{flex:1;min-height:0;position:relative;margin-bottom:clamp(14px,3svh,34px)}
+.pg-login .vbox{position:absolute;left:0;top:50%;width:560px;height:320px;transform-origin:0 50%;transform:translateY(-50%)}
+.pg-login .setup{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(20px,min(1.7vw,3.8svh),30px);line-height:1.1;animation:login-fadeup .7s var(--ease) both}
+.pg-login .punch{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;text-transform:uppercase;font-size:clamp(42px,min(4.6vw,9.6svh),96px);line-height:.86;letter-spacing:-.01em;margin-top:clamp(6px,1.2svh,12px);max-width:10em;text-wrap:balance;animation:login-rise2 .85s var(--ease) .1s both}
+.pg-login .punch em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.1em;line-height:.9}
+.pg-login .pnote{font-size:clamp(14px,min(3cqw,2.4svh),17px);line-height:1.45;font-weight:600;max-width:34ch;text-wrap:pretty;margin-top:clamp(12px,2.2svh,22px);animation:login-fadeup .7s var(--ease) .35s both}
+@keyframes login-fadeup{from{opacity:0;transform:translateY(14px)}}
+@keyframes login-rise2{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(30px)}to{opacity:1;clip-path:inset(-20% -10% -40% -10%);transform:none}}
+.pg-login .slide.out{animation:login-pout .45s var(--ease) forwards}
+@keyframes login-pout{to{opacity:0;transform:translateY(-24px)}}
+@keyframes login-vpop{from{opacity:0;transform:scale(.7) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes login-fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 1 · the workshops we have run: real titles, dates and teachers, and the next one coming up */
+.pg-login .vh{display:flex;align-items:center;height:100%}
+.pg-login .vc{width:540px;background:var(--cream);color:var(--ink);border-radius:26px;padding:20px 22px 16px;box-shadow:inset 0 0 0 3px var(--ink),9px 9px 0 var(--ink);animation:login-vpop .6s var(--spring) .15s both}
+.pg-login .vc .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:0 6px 8px}
+.pg-login .vc .top span:last-child{color:var(--muted)}
+.pg-login .vr{display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:center;padding:9px 8px;border-top:2px dashed rgba(30,26,46,.22);opacity:0;animation:login-fadein .45s var(--ease) var(--d) forwards}
+.pg-login .vr .v{grid-column:1;grid-row:1/span 2;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sand);font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75;font-size:17px;box-shadow:inset 0 0 0 2px var(--ink)}
+.pg-login .vr b{grid-column:2;grid-row:1;font-weight:700;font-size:16px;line-height:1.2}
+.pg-login .vr small{grid-column:2;grid-row:2;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.pg-login .vr.now{border-radius:14px;border-top-color:transparent;background:var(--mint);margin-top:4px;animation:login-fadein .45s var(--ease) var(--d) forwards,login-glow .6s var(--ease) calc(var(--d) + .5s)}
+.pg-login .vr.now .v{background:var(--ink);color:var(--cream)}
+.pg-login .vr.now small{color:var(--ink)}
+.pg-login .vr .tag{grid-column:3;grid-row:1/span 2;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--sun);padding:6px 10px;border-radius:8px;white-space:nowrap}
+@keyframes login-glow{50%{transform:scale(1.02)}}
+
+/* 2 · ask us anything: questions from people in a live session, and a reply */
+.pg-login .v2{display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%}
+.pg-login .q{display:flex;gap:12px;align-items:flex-start;opacity:0;animation:login-qin .5s var(--spring) var(--d) forwards}
+@keyframes login-qin{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.pg-login .q i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink);font-style:normal;font-family:var(--disp);font-weight:800;font-size:16px;box-shadow:0 0 0 2px var(--ink)}
+.pg-login .q b{display:block;font-size:12.5px;font-weight:700;margin:0 0 4px 2px}
+.pg-login .q p{display:inline-block;background:var(--cream);color:var(--ink);font-size:16.5px;font-weight:600;line-height:1.35;padding:10px 15px;border-radius:4px 18px 18px 18px;box-shadow:inset 0 0 0 2px var(--ink),4px 4px 0 var(--ink)}
+.pg-login .q.host{flex-direction:row-reverse;text-align:right;margin-top:6px}
+.pg-login .q.host i{background:var(--ink);color:var(--cream)}
+.pg-login .q.host p{background:var(--ink);color:var(--cream);border-radius:18px 4px 18px 18px;box-shadow:4px 4px 0 rgba(30,26,46,.35)}
+
+
+/* 5 · come with one question: a speech bubble typing first questions */
+.pg-login .v5{display:flex;align-items:center;height:100%}
+.pg-login .tb{position:relative;width:540px;background:var(--cream);color:var(--ink);border-radius:36px;padding:30px 34px 34px;box-shadow:inset 0 0 0 3px var(--ink),9px 9px 0 var(--ink);animation:login-vpop .6s var(--spring) .2s both}
+.pg-login .tb small{display:block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pg-login .tb p{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1.15;letter-spacing:-.01em;margin-top:10px;min-height:2.3em}
+.pg-login .caret{display:inline-block;width:3px;height:.95em;background:var(--ink);vertical-align:-.12em;margin-left:3px;animation:login-caret 1s steps(1) infinite}
+@keyframes login-caret{50%{opacity:0}}
+.pg-login .tb svg{position:absolute;left:44px;bottom:-26px;width:44px;height:36px;overflow:visible}
+.pg-login .tb svg path{fill:var(--cream);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.pg-login .tb svg .cover{stroke:none}
+
+/* 6 · pick up where you left off: the recording, paused where you stopped */
+.pg-login .v6{display:flex;align-items:center;height:100%}
+.pg-login .pl{width:520px;background:var(--cream);color:var(--ink);border-radius:26px;padding:24px 28px 26px;box-shadow:inset 0 0 0 3px var(--ink),9px 9px 0 var(--ink);animation:login-vpop .6s var(--spring) .2s both}
+.pg-login .pl .lab{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pg-login .pl b{display:block;font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.1;margin-top:8px;letter-spacing:-.01em;text-wrap:balance}
+.pg-login .pl small{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:6px}
+.pg-login .pl .pbar{position:relative;height:10px;border-radius:5px;background:rgba(30,26,46,.14);margin-top:22px}
+.pg-login .pl .pfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--tom);animation:login-fillto 1.4s var(--ease) .5s forwards}
+.pg-login .pl .phead{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 3px var(--ink);animation:login-headto 1.4s var(--ease) .5s forwards}
+@keyframes login-fillto{to{width:34%}}
+@keyframes login-headto{to{left:34%}}
+.pg-login .pl .tm{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.pg-login .pl .res{display:inline-flex;align-items:center;gap:10px;margin-top:16px;height:46px;padding:0 20px 0 14px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px}
+.pg-login .pl .res svg{width:22px;height:22px;fill:var(--cream)}
+/* onboarding pictures: one big thing each, like the site's TV channels (real logos big, or one giant figure). No mock app screens. */
+.pg-login .vt{display:flex;align-items:center;height:100%}
+.pg-login .tile{width:520px;height:300px;border-radius:44px;display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--ink),10px 10px 0 var(--ink);animation:login-vpop .6s var(--spring) .15s both}
+.pg-login .tile>*{animation:login-vpop .7s var(--spring) .45s both}
+.pg-login .tile.yt{background:var(--cream)}
+.pg-login .tile.yt svg{width:236px;height:auto}
+.pg-login .tile.wa{background:#25D366}
+.pg-login .tile.wa svg{width:176px;height:176px}
+.pg-login .tile.pw{background:var(--cream);color:var(--ink)}
+.pg-login .tile b{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;font-size:212px;line-height:1;letter-spacing:-.02em;transform:translateY(6px)}
+/* 7 · the WhatsApp group hears first: the group, a new-session post, two replies */
+.pg-login .v7{display:flex;align-items:center;height:100%}
+.pg-login .gc{width:520px;background:var(--cream);color:var(--ink);border-radius:26px;padding:20px 22px 22px;box-shadow:inset 0 0 0 3px var(--ink),9px 9px 0 var(--ink);animation:login-vpop .6s var(--spring) .2s both}
+.pg-login .gh{display:flex;align-items:center;gap:12px;padding:0 2px 14px;border-bottom:2px dashed rgba(30,26,46,.22)}
+.pg-login .gh i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--mint);box-shadow:inset 0 0 0 2.5px var(--ink);display:grid;place-items:center}
+.pg-login .gh i svg{width:26px;height:26px}
+.pg-login .gh b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.pg-login .gh small{display:block;font-size:13.5px;font-weight:600;color:var(--muted)}
+.pg-login .gm{width:fit-content;max-width:86%;margin-top:14px;background:var(--sand);border-radius:6px 20px 20px 20px;padding:10px 16px 8px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;animation:login-fadein .45s var(--ease) var(--d) forwards}
+.pg-login .gm b{display:block;font-size:13px;font-weight:800;color:var(--grape)}
+.pg-login .gm p{font-weight:600;font-size:16px;line-height:1.35;margin-top:2px}
+.pg-login .gm .tt{display:block;text-align:right;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.pg-login .gm.post{background:var(--sun)}
+.pg-login .gm.post b{color:var(--ink)}
+.pg-login .gm.post .tt{color:var(--ink);opacity:.6}
+@media (min-width:1000px){
+  .pg-login{--gut:max(48px,calc((60vw - 640px)/2))}
+  .pg-login .thread,.pg-login .composer{padding-left:max(48px,calc((100% - 640px)/2));padding-right:max(48px,calc((100% - 640px)/2))}
+  .pg-login .top{padding-right:48px}
+  .pg-login .app{position:relative;z-index:2;margin-left:40vw;width:60vw;height:var(--lc-vh,100dvh);background:var(--sand);--fg:var(--ink);color:var(--ink)}
+  .pg-login .top .lock{visibility:hidden}
+  .pg-login .t{font-size:clamp(28px,min(2.8vw,5.4svh),46px)}
+  .pg-login .thread.solo .msg.bot.current .t{font-size:clamp(34px,min(3.7vw,7.6svh),62px)}
+}
+@media (max-width:999px){
+  .pg-login{display:flex;flex-direction:column;height:var(--lc-vh,100dvh)}
+  .pg-login .poster{position:relative;width:auto;padding:16px 20px 20px;flex:none}
+  .pg-login .pstage{flex:none;margin:18px 0 0;padding:0}
+  .pg-login .vis{display:none}
+  .pg-login .setup{font-size:17px}
+  .pg-login .punch{font-size:clamp(34px,10.4vw,50px);margin-top:4px;max-width:none}
+  .pg-login .pnote{display:none}
+  .pg-login .app{flex:1;min-height:0;height:auto;background:var(--sand);--fg:var(--ink);color:var(--ink);position:relative;z-index:2}
+  .pg-login .top .lock{display:none}
+  /* "Back" sits in the colour band, on the logo's row, so the chat gets that row back */
+  .pg-login .top{position:fixed;top:9px;right:8px;padding:0;justify-content:flex-end;color:var(--ink);transition:color .6s var(--ease)}
+  .pg-login[data-bg=grape] .top{color:var(--cream)}
+  .pg-login .back{min-height:44px;padding:0 12px}
+  .pg-login .thread{padding-top:18px}
+}
+/* tablets held upright have room for the poster's picture, so the band becomes a short poster */
+@media (min-width:641px) and (max-width:999px) and (min-height:900px) and (orientation:portrait){
+  /* the band fits its words: no empty colour between the logo and the line (the picture stays off at this size) */
+  .pg-login .poster{height:auto;padding:22px 28px 30px}
+  .pg-login .pstage{flex:none;min-height:0;margin-top:26px}
+  .pg-login .vis{display:none}
+  .pg-login .slide.novis{justify-content:flex-end}
+  .pg-login .setup{font-size:22px}
+  .pg-login .punch{font-size:clamp(52px,9.2vw,84px)}
+  .pg-login .top{top:15px;right:16px}
+}
+/* header */
+.pg-login .top{display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut) 0}
+.pg-login .lock{display:inline-flex;align-items:baseline;gap:.16em;font-family:var(--disp);font-weight:800;font-size:32px;letter-spacing:.012em;font-variation-settings:'wdth' 100;line-height:1;text-decoration:none}
+.pg-login .lock svg{position:relative;top:.262em;width:.924em;height:.964em;flex:none;overflow:visible}
+.pg-login .lock .lf{fill:var(--cream);stroke:var(--cream)}
+.pg-login .lock .le{fill:var(--ink)}
+.pg-login .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:8px 0}
+.pg-login .back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.pg-login .back:hover svg{transform:translateX(-4px)}
+
+/* the conversation */
+.pg-login .thread{overflow-y:auto;display:flex;flex-direction:column;padding:28px var(--gut) 8px;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px)}
+.pg-login .thread::-webkit-scrollbar{display:none}
+.pg-login .thread::before{content:"";flex:1 0 0}
+.pg-login .msg{display:flex;flex-direction:column;flex:none}
+.pg-login .msg.bot{align-items:flex-start}
+/* the question being asked spans the column, so its edges line up with the answer box below it */
+.pg-login .msg.bot.current{align-items:stretch}
+.pg-login .msg.you{align-items:flex-end}
+.pg-login .b{position:relative;background:var(--cream);color:var(--ink);max-width:100%;margin-bottom:30px}
+.pg-login .tail{position:absolute;bottom:-21px;width:34px;height:30px;overflow:visible}
+.pg-login .tail path{fill:var(--cream);stroke:var(--cream);stroke-width:7;stroke-linejoin:round}
+
+/* Bubble's lines: the current one is big and has eyes; earlier ones step back */
+.pg-login .msg.bot .b{border-radius:clamp(30px,3.4vw,48px);padding:clamp(22px,2.4vw,32px) clamp(26px,3.2vw,44px) clamp(26px,2.8vw,38px);transition:padding .5s var(--ease),border-radius .5s var(--ease),opacity .5s}
+.pg-login .msg.bot .tail{left:clamp(30px,3.4vw,48px)}
+.pg-login .t{font-family:var(--disp);font-weight:800;font-size:clamp(30px,min(4.6vw,7svh),68px);line-height:1.02;letter-spacing:-.014em;max-width:17ch;text-wrap:balance;transition:font-size .5s var(--ease),letter-spacing .5s}
+/* the opening question stands alone, so it gets poster size */
+.pg-login .thread.solo{-webkit-mask-image:none;mask-image:none}
+.pg-login .thread.solo .msg.bot.current .t{font-size:clamp(36px,min(7.2vw,9.5svh),112px);max-width:13ch;letter-spacing:-.02em}
+.pg-login .thread.solo .msg.bot.current .b{padding:clamp(24px,2.8vw,40px) clamp(28px,3.6vw,52px) clamp(30px,3.2vw,46px)}
+.pg-login .thread.solo .msg.bot.current .eyes{height:clamp(22px,min(2.6vw,3.6svh),36px);gap:clamp(16px,min(2vw,2.8svh),28px)}
+.pg-login .thread.solo .msg.bot.current .e{width:clamp(16px,min(1.9vw,2.6svh),26px)}
+.pg-login .msg.bot.current.long .t{font-size:clamp(26px,min(3.4vw,5.4svh),50px);max-width:22ch}
+.pg-login .t .w{display:inline-block;animation:login-word .5s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes login-word{from{opacity:0;transform:translateY(.35em)}}
+.pg-login .msg.bot:not(.current) .b{padding:14px 22px 16px;border-radius:26px}
+.pg-login .msg.bot:not(.current) .t{font-size:clamp(18px,1.7vw,24px);font-weight:700;letter-spacing:0;max-width:40ch}
+.pg-login .msg.bot:not(.current) .tail{left:24px;transform:scale(.62);transform-origin:0 0}
+.pg-login .msg.bot:not(.current) .eyes{height:0;margin:0;opacity:0}
+.pg-login .msg.enter .b{animation:login-grow .55s var(--spring) both;transform-origin:30px 100%}
+@keyframes login-grow{from{transform:scale(.35);opacity:0}}
+.pg-login .sub{font-family:var(--body);font-weight:500;color:var(--muted);font-size:clamp(17px,1.5vw,21px);line-height:1.4;margin-top:16px;max-width:36ch;text-wrap:pretty}
+.pg-login .msg.bot:not(.current) .sub{display:none}
+.pg-login .sub{animation:login-word .5s var(--ease) .4s both}
+.pg-login .thread.solo .sub{font-size:clamp(17px,min(1.5vw,2.5svh),22px);max-width:none;margin-top:clamp(14px,2svh,22px)}
+.pg-login .bar{height:6px;border-radius:3px;background:rgba(30,26,46,.12);margin-top:18px;overflow:hidden;width:min(360px,100%)}
+.pg-login .bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;animation:login-fill 1.4s linear .2s forwards}
+@keyframes login-fill{to{width:100%}}
+
+/* Bubble's eyes */
+.pg-login .eyes{display:flex;gap:clamp(14px,1.6vw,22px);height:clamp(19px,2.1vw,28px);margin:0 0 clamp(14px,1.5vw,20px) 3px;transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .3s var(--ease),height .4s var(--ease),margin .4s var(--ease),opacity .3s}
+.pg-login .e{width:clamp(14px,1.5vw,20px);height:100%;background:var(--ink);border-radius:50%;transition:transform .14s ease}
+.pg-login .blink .e,.pg-login .shut .e{transform:scaleY(.12)}
+.pg-login .peek .e.r{transform:scaleY(.12)}
+.pg-login .peek .e.l{transform:scale(1.22)}
+.pg-login .worried .e{transform:scale(.8,.62) translateY(25%)}
+.pg-login .e{position:relative}
+.pg-login .sm{display:none;position:absolute;left:50%;top:55%;width:190%;height:auto;translate:-50% -50%;overflow:visible}
+.pg-login .sm path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.pg-login .smile .e{background:none;transform:none}
+.pg-login .smile .sm{display:block}
+.pg-login .thinking .b{padding:18px 22px 6px;border-radius:24px;animation:login-grow .4s var(--spring) both;transform-origin:20px 100%}
+.pg-login .thinking .eyes{gap:12px;height:18px;margin:0 0 12px;animation:login-look 1.1s ease-in-out infinite}
+.pg-login .thinking .e{width:13px}
+.pg-login .thinking .tail{left:20px;transform:scale(.6);transform-origin:0 0}
+@keyframes login-look{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}
+
+/* the colour change spreads from where you pressed send */
+.pg-login .wipe{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* your answer leaves the box and becomes your bubble */
+.pg-login .ghost{position:fixed;z-index:5;pointer-events:none;margin:0}
+.pg-login .ghost .b{margin:0!important}
+.pg-login .msg.you.fly .b{animation:none}
+.pg-login .msg.smile.enter .b{animation:login-grow .55s var(--spring) both,login-hop .9s .55s var(--ease)}
+@keyframes login-hop{0%,55%,100%{transform:none}30%{transform:translateY(-16px) rotate(-2deg)}76%{transform:translateY(-7px)}}
+.pg-login .caps{flex:none;font-weight:700;font-size:14px;color:var(--err);white-space:nowrap}
+/* your answers */
+.pg-login .msg.you .b{background:var(--ink);color:var(--cream);border-radius:28px;padding:15px 24px 16px;font-weight:600;font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin-bottom:26px;word-break:break-word;animation:login-pop .4s var(--spring) both;transform-origin:100% 100%}
+.pg-login .msg.you .tail{right:26px;transform:scaleX(-1) scale(.7);transform-origin:50% 0}
+.pg-login .msg.you .tail path{fill:var(--ink);stroke:var(--ink)}
+@keyframes login-pop{from{transform:scale(.6);opacity:0}}
+.pg-login .chg{background:none;border:0;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:-16px 4px 24px;opacity:.8}
+.pg-login .chg:hover{opacity:1}
+/* small text links keep their look but get a finger-sized hit area */
+.pg-login .chg,.pg-login .lnk{position:relative}
+.pg-login .chg::after,.pg-login .lnk::after{content:"";position:absolute;inset:-12px -8px}
+
+/* where you answer */
+.pg-login .composer{display:flex;flex-direction:column;padding:8px var(--gut) calc(18px + env(safe-area-inset-bottom))}
+.pg-login .composer .note{order:-2}
+.pg-login .composer .below{order:-1;margin:0 0 14px}
+.pg-login .note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--cream);color:var(--err);font-weight:700;font-size:16px;line-height:1.35;padding:12px 18px;border-radius:18px;margin-bottom:12px;width:fit-content;max-width:100%;animation:login-pop .35s var(--spring) both;transform-origin:0 100%}
+.pg-login .note button{background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pg-login .field{display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:999px;height:clamp(64px,6vw,78px);box-shadow:0 0 0 0 var(--ink);transition:box-shadow .2s}
+.pg-login .field:focus-within{box-shadow:0 0 0 3px var(--ink)}
+.pg-login .field input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;padding:0 8px 0 clamp(22px,2.4vw,32px);font-size:clamp(18px,1.7vw,22px);font-weight:600;color:var(--ink)}
+.pg-login .field input:-webkit-autofill,.pg-login .field input:-webkit-autofill:hover,.pg-login .field input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 100000s ease-out 0s,color 100000s ease-out 0s}
+.pg-login .field input::placeholder{color:#958fa2;font-weight:500}
+.pg-login .show{background:var(--sand);color:var(--ink);border:0;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.pg-login .send{flex:none;width:clamp(50px,4.8vw,60px);height:clamp(50px,4.8vw,60px);margin-right:clamp(7px,.8vw,9px);border-radius:50%;border:0;background:var(--ink);color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--spring),opacity .2s}
+.pg-login .send svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pg-login .send:hover{transform:translateX(3px)}
+.pg-login .field.empty .send{opacity:1}
+.pg-login .shake{animation:login-shake .42s ease}
+@keyframes login-shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.pg-login .below{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.pg-login .below:empty{display:none}
+.pg-login .pill{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--cream);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .25s var(--spring)}
+.pg-login .pill:hover{transform:translateY(-2px)}
+.pg-login .pill.ink{background:var(--ink);color:var(--cream)}
+.pg-login .pill[aria-disabled=true]{opacity:.55;pointer-events:none}
+.pg-login .pill svg.g{width:20px;height:20px}
+.pg-login .pill svg.ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pg-login .opts{display:flex;flex-wrap:wrap;gap:12px;flex-basis:100%}
+.pg-login .lnk{background:none;border:0;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pg-login .rules{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;font-weight:600}
+.pg-login .rules span{display:inline-flex;align-items:center;gap:7px;opacity:.75;transition:opacity .2s}
+.pg-login .rules span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;transition:background-color .2s}
+.pg-login .rules span.ok{opacity:1}
+.pg-login .rules span.ok::before{background:currentColor}
+.pg-login .consent{flex-basis:100%;font-size:14px;line-height:1.45;opacity:.9}
+.pg-login .consent a{font-weight:700;position:relative}
+@media (pointer:coarse){ .pg-login .consent a::after{content:"";position:absolute;inset:-12px -4px} }
+.pg-login .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:640px){
+  .pg-login .top{padding-top:14px}
+  .pg-login .lock{font-size:28px}
+  .pg-login .back span{display:none}
+  .pg-login .back::after{content:attr(data-short);font-weight:700}
+  .pg-login .thread{padding-top:20px}
+  .pg-login .b{margin-bottom:26px}
+  .pg-login .t{font-size:clamp(31px,8.6vw,40px);max-width:none}
+  .pg-login .below{gap:10px 18px;margin-top:12px;min-height:0}
+  .pg-login .pill{height:48px;padding:0 20px;font-size:15px}
+}
+/* short screens (a phone on its side, or the keyboard is up): the band keeps only the logo and Back,
+   and everything in the chat gets a little tighter, so the question and the answer box both stay in view */
+@media (max-width:999px) and (max-height:600px){
+  .pg-login .poster{padding:12px 20px 20px}
+  .pg-login .pstage{display:none}
+  .pg-login .top{top:5px}
+  .pg-login .thread.solo .msg.bot.current .t{max-width:none}
+  .pg-login .thread{padding-top:10px;-webkit-mask-image:linear-gradient(transparent,#000 24px);mask-image:linear-gradient(transparent,#000 24px)}
+  .pg-login .b{margin-bottom:22px}
+  .pg-login .thread.solo .msg.bot.current .t,.pg-login .t{font-size:clamp(24px,min(7vw,7.4svh),34px);max-width:none}
+  .pg-login .msg.bot.current.long .t{font-size:clamp(22px,min(6vw,6.4svh),30px)}
+  .pg-login .msg.bot .b,.pg-login .thread.solo .msg.bot.current .b{padding:16px 20px 18px;border-radius:26px}
+  .pg-login .thread.solo .msg.bot.current .eyes,.pg-login .eyes{height:16px;gap:12px;margin-bottom:10px}
+  .pg-login .thread.solo .msg.bot.current .e,.pg-login .e{width:12px}
+  .pg-login .sub,.pg-login .thread.solo .sub{font-size:15px;margin-top:8px}
+  .pg-login .msg.you .b{padding:11px 18px 12px;font-size:16px}
+  .pg-login .composer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .pg-login .composer .below{margin-bottom:10px}
+  .pg-login .field{height:56px}
+  .pg-login .send{width:44px;height:44px;margin-right:6px}
+  .pg-login .pill{height:44px}
+  .pg-login .consent{font-size:13px}
+}
+/* the same, when the keyboard is up on a phone or a tablet held upright (set by the script below) */
+@media (max-width:999px){
+  .pg-login.lc-kb .poster{padding:12px 20px 20px}
+  .pg-login.lc-kb .pstage{display:none}
+  .pg-login.lc-kb .top{top:5px}
+  .pg-login.lc-kb .thread{padding-top:10px;-webkit-mask-image:linear-gradient(transparent,#000 24px);mask-image:linear-gradient(transparent,#000 24px)}
+  .pg-login.lc-kb .b{margin-bottom:22px}
+  .pg-login.lc-kb .thread.solo .msg.bot.current .t,.pg-login.lc-kb .t{font-size:clamp(24px,min(7vw,7.4svh),34px)}
+  .pg-login.lc-kb .msg.bot.current.long .t{font-size:clamp(22px,min(6vw,6.4svh),30px)}
+  .pg-login.lc-kb .msg.bot .b,.pg-login.lc-kb .thread.solo .msg.bot.current .b{padding:16px 20px 18px;border-radius:26px}
+  .pg-login.lc-kb .thread.solo .msg.bot.current .eyes,.pg-login.lc-kb .eyes{height:16px;gap:12px;margin-bottom:10px}
+  .pg-login.lc-kb .thread.solo .msg.bot.current .e,.pg-login.lc-kb .e{width:12px}
+  .pg-login.lc-kb .sub,.pg-login.lc-kb .thread.solo .sub{font-size:15px;margin-top:8px}
+  .pg-login.lc-kb .msg.you .b{padding:11px 18px 12px;font-size:16px}
+  .pg-login.lc-kb .composer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .pg-login.lc-kb .composer .below{margin-bottom:10px}
+  .pg-login.lc-kb .field{height:56px}
+  .pg-login.lc-kb .send{width:44px;height:44px;margin-right:6px}
+  .pg-login.lc-kb .pill{height:44px}
+  .pg-login.lc-kb .consent{font-size:13px}
+}
+/* WELCOME. After the last question, the whole screen turns sun and you join the crowd:
+   the Cohorts crowd (the site's goodbye Bubbles) rises with one empty spot, your Bubble drops into it, everyone hops and smiles. */
+.pg-login .wc{position:fixed;inset:0;z-index:60;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,10svh,110px) 24px calc(min(26svh,24vw) + 2svh);overflow:hidden;clip-path:circle(0px at var(--ox) var(--oy));animation:login-wcin 1.15s cubic-bezier(.55,0,.25,1) forwards}
+.pg-login .wc::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(30,26,46,.07) 0 2px,transparent 2px 5px)}
+@keyframes login-wcin{to{clip-path:circle(150vmax at var(--ox) var(--oy))}}
+.pg-login .wc.out{animation:login-wcout .7s cubic-bezier(.6,0,.4,1) .25s forwards;clip-path:circle(150vmax at var(--ox) var(--oy))}
+@keyframes login-wcout{to{clip-path:circle(0px at var(--ox) var(--oy))}}
+.pg-login .wc h2{position:relative;font-weight:400;margin:0}
+.pg-login .wc .hi{display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(22px,min(2.6vw,4.8svh),42px);line-height:1.1;opacity:0;animation:login-fadein .6s var(--ease) .85s forwards}
+.pg-login .wc .big{display:block;font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;text-transform:uppercase;font-size:clamp(52px,min(9.2vw,15.5svh),172px);line-height:.86;letter-spacing:-.01em;margin-top:clamp(6px,1.4svh,14px)}
+.pg-login .wc .big span{display:inline-block;opacity:0;transform:translateY(40%);animation:login-wcw .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(1s + var(--i) * .09s)}
+.pg-login .wc .big em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.1em;line-height:.9}
+@keyframes login-wcw{to{opacity:1;transform:none}}
+/* the welcome ends with one button: to the workshops, or back to the page the person came from */
+.pg-login .wgo{margin-top:clamp(24px,4.6svh,48px)}
+.pg-login .wc:not(.landed) .wgo{visibility:hidden}
+.pg-login .wc.landed .wgo{animation:wopop .65s cubic-bezier(.3,1.5,.5,1) .3s backwards}
+.pg-login .wgo .pill{height:60px;padding:0 30px;font-size:17px;box-shadow:5px 5px 0 rgba(30,26,46,.18)}
+.pg-login .wgo .pill:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* the crowd: each Bubble whole, tail showing */
+.pg-login .wcrowd{position:absolute;left:0;right:0;bottom:0;height:40svh;pointer-events:none}
+.pg-login .wb{position:absolute;left:var(--x);bottom:var(--b);width:var(--s);margin-left:calc(var(--s) / -2);--s:clamp(46px,min(calc(var(--k) * .7vw),calc(var(--k) * 1.25svh)),150px);transform:translateY(calc(100% + 40svh));transition:transform .8s cubic-bezier(.3,1.4,.5,1) var(--dl)}
+.pg-login .wc.up .wb:not(.you){transform:none}
+.pg-login .wc.out .wb{transform:translateY(calc(100% + 40svh));transition:transform .45s cubic-bezier(.5,0,.8,.4) calc(var(--dl) * .3)}
+.pg-login .wb .h{display:block;transform-origin:50% 100%}
+.pg-login .wb svg{display:block;width:100%;height:auto;animation:login-wbob 2.4s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes login-wbob{50%{transform:translateY(-5%)}}
+.pg-login .wb .wey{transition:transform .35s var(--ease)}
+.pg-login .wb .wsm{opacity:0}
+.pg-login .wc.landed .wb .wey{opacity:0}
+.pg-login .wc.landed .wb .wsm{opacity:1}
+.pg-login .wc.landed .wb .h{animation:login-whop .62s cubic-bezier(.3,0,.4,1) 2;animation-delay:var(--hd)}
+@keyframes login-whop{35%{transform:translateY(-26%) scale(.96,1.05)}70%{transform:translateY(0) scale(1.06,.93)}100%{transform:none}}
+/* you */
+.pg-login .wb.you{transform:translateY(-130svh);transition:none;z-index:2}
+.pg-login .wc.drop .wb.you{animation:login-wdrop .75s cubic-bezier(.5,0,.75,0) forwards}
+.pg-login .wc.landed .wb.you{animation:none;transform:none}
+.pg-login .wc.landed .wb.you .h{animation:login-wsquash .5s cubic-bezier(.3,1.6,.5,1),login-whop .62s cubic-bezier(.3,0,.4,1) .5s 2}
+@keyframes login-wdrop{to{transform:none}}
+@keyframes login-wsquash{0%{transform:scale(1.22,.74)}100%{transform:none}}
+.pg-login .wb .tag{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,8px);white-space:nowrap;background:var(--cream);color:var(--ink);font-weight:800;font-size:clamp(13px,1vw,16px);padding:6px 13px;border-radius:99px;box-shadow:inset 0 0 0 2.5px var(--ink),3px 3px 0 var(--ink);opacity:0;transition:opacity .35s var(--ease) .35s,transform .45s var(--spring) .35s}
+.pg-login .wb .tag::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin:-6px 0 0 -5px;background:var(--cream);box-shadow:2.5px 2.5px 0 var(--ink);transform:rotate(45deg)}
+.pg-login .wc.landed .wb .tag{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  .pg-login .wc{padding:84px 20px calc(70px + 8svh)}
+  .pg-login .wc .big{font-size:clamp(44px,12.6vw,60px)}
+  /* phones: full-size Bubbles, but only four of the crowd stand with you, spread evenly with room between them, so the screen can breathe */
+  .pg-login .wcrowd{left:0;right:0;height:34svh}
+  .pg-login .wb{--s:clamp(44px,16vw,62px);left:var(--xp,var(--x))}
+  .pg-login .wb:not(.ph):not(.you){display:none}
+}
+/* welcome on a short screen (a phone on its side): nothing is cut off, it scrolls if it must,
+   and the crowd stands under the button instead of on top */
+@media (max-height:560px){
+  .pg-login .wc{justify-content:flex-start;overflow-y:auto;padding:18px 24px 0}
+  .pg-login .wc .hi{font-size:20px}
+  .pg-login .wc .big{font-size:clamp(40px,min(7vw,13svh),64px)}
+  .pg-login .wcrowd{position:relative;left:auto;right:auto;flex:none;width:calc(100% + 48px);height:112px;margin:12px -24px 0}
+  .pg-login .wb{--s:clamp(40px,calc(var(--k) * 4.6svh),64px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg-login *,.pg-login *::before,.pg-login *::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+}
+/* the official logo: "by rockpaperscissors" under the wordmark (brand book, Logo). Figtree SemiBold at 30% of the wordmark, soft ink (66% of the logo colour), starting under the c; it hangs below the logo box, so the bar keeps its height */
+.pg-login .lock .lw{position:relative}
+.pg-login .lock .lby{position:absolute;left:.02em;top:3.82em;font-family:var(--body,"Figtree",system-ui,sans-serif);font-weight:600;font-style:normal;font-size:.3em;line-height:1;letter-spacing:0;font-variation-settings:normal;text-transform:none;white-space:nowrap;opacity:.66;pointer-events:none;animation:none;transform:none}
+
+/* logo size (2026-12-07): smaller on every width, the user found it too big */
+.pg-login .lock{font-size:26px}
+@media (max-width:640px){ .pg-login .lock{font-size:22px} }
+@media (max-width:389px){ .pg-login .lock{font-size:21px} }
+/* tablets: the chat keeps a readable column in the middle instead of running the full width */
+@media (min-width:641px) and (max-width:999px){ .pg-login .thread,.pg-login .composer{padding-left:max(28px,calc((100% - 600px) / 2));padding-right:max(28px,calc((100% - 600px) / 2))} }
+/* the chat fades out softly at the top and the bottom wherever there is more to scroll, like the site's top bar, so a message never ends in a hard cut
+   against the colour band or the answer box. With nothing more to scroll on that side there is no fade, so the newest question is always whole. (2026-12-07) */
+.pg-login .thread{--lc-ft:0px;--lc-fb:0px;-webkit-mask-image:linear-gradient(transparent,#000 var(--lc-ft),#000 calc(100% - var(--lc-fb)),transparent)!important;mask-image:linear-gradient(transparent,#000 var(--lc-ft),#000 calc(100% - var(--lc-fb)),transparent)!important}
+.pg-login .thread.lc-up{--lc-ft:56px}
+.pg-login .thread.lc-dn{--lc-fb:44px}
+@media (max-width:999px){ .pg-login .thread.lc-up{--lc-ft:44px} .pg-login .thread.lc-dn{--lc-fb:36px} }

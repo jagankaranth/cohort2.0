@@ -1,0 +1,49 @@
+/* Generated from assets/app-menu.css by scripts/design/scope-css.mjs. Scope: .pg-app */
+/* Cohorts app menu for phones and tablets (under 900px).
+   The top bar keeps the logo and your avatar; a menu button opens the main pages.
+   Replaces the old floating bottom tab bar (.tabs), which crowded the screen. */
+.pg-app .tabs{display:none!important}
+/* on Your account the name and circle leave the top bar (assets/account-menu.js); the menu button keeps its place on the right */
+.pg-app .tb .me[aria-current],.pg-app .tb .me[hidden]{display:none!important}
+.pg-app .tb .me[aria-current]~.am-btn,.pg-app .tb .me[hidden]~.am-btn{margin-left:auto}
+.pg-app .am-btn{display:none}
+@media (max-width:899px){
+  .pg-app .tb .wrap{height:64px;gap:12px}
+  .pg-app .tb .me{margin-left:auto}
+  .pg-app .tb .av{width:40px;height:40px}
+}
+/* phones: the top bar is only the logo and the menu button; your account is the last row of the menu */
+@media (max-width:599px){
+  .pg-app .tb .me{display:none}
+  .pg-app .am-btn{margin-left:auto}
+}
+@media (max-width:899px){
+  .pg-app .am-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);transition:background .2s}
+  .pg-app .am-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+  .pg-app .am-btn .am-x{display:none}
+  .pg-app .am-btn[aria-expanded="true"] .am-bars{display:none}
+  .pg-app .am-btn[aria-expanded="true"] .am-x{display:block}
+  .pg-app .am-btn:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+}
+.pg-app .am-panel{position:fixed;z-index:39;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top,0px));max-width:520px;margin-left:auto;padding:10px;border-radius:28px;background:var(--ink);color:var(--cream);box-shadow:0 24px 48px -16px rgba(30,26,46,.45);
+  opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .2s,transform .25s var(--ease,ease),visibility 0s .25s}
+.pg-app .am-panel.on{opacity:1;transform:none;visibility:visible;transition:opacity .2s,transform .25s var(--ease,ease)}
+/* a phone on its side: the open menu scrolls inside itself instead of running off the screen */
+.pg-app .am-panel{max-height:calc(100dvh - 80px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain}
+.pg-app .am-panel ul{list-style:none;margin:0;padding:0}
+.pg-app .am-panel li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 18px;border-radius:20px;
+  font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.005em}
+.pg-app .am-panel li a:hover{background:rgba(255,247,236,.08)}
+.pg-app .am-panel li a[aria-current]{background:var(--cream);color:var(--ink)}
+.pg-app .am-panel li a[aria-current]::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.pg-app .am-panel li a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.pg-app .am-acc{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:8px;padding:0 18px;border-top:1px solid rgba(255,247,236,.14);border-radius:0 0 20px 20px;font-weight:700;font-size:16px}
+.pg-app .am-acc i{width:36px;height:36px;border-radius:50%;background:var(--lilac);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.pg-app .am-acc[aria-current]{background:var(--cream);color:var(--ink);border-top-color:transparent;border-radius:20px}
+.pg-app .am-acc:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:20px}
+.pg-app .am-out{display:flex;align-items:center;width:100%;min-height:52px;padding:0 18px;border:0;border-radius:20px;background:none;color:inherit;font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer;opacity:.86}
+.pg-app .am-out:hover{background:rgba(255,247,236,.08);opacity:1}
+.pg-app .am-out:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;opacity:1}
+@media (min-width:900px){ .pg-app .am-panel{display:none} }
+@media (prefers-reduced-motion:reduce){ .pg-app .am-panel,.pg-app .am-panel.on{transition:none} }
+

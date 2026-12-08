@@ -1,0 +1,8 @@
+/* Global reset and brand tokens only. Every page brings its own stylesheet from
+   styles/design, scoped to its wrapper (.pg-<page>) by scripts/design/scope-css.mjs.
+   The tokens are repeated here so things portaled to <body> (menus, dialogs) have them. */
+:root{--ink:#1E1A2E;--lilac:#B9AAFF;--cream:#FFF7EC;--sand:#F6EBDA;--mint:#2BD99F;--tom:#FF5A36;--grape:#6B4FF5;--sun:#FFC83D;--muted:#6A6577;--bez:#2A2540;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;
+  --g:clamp(16px,3vw,44px);--ease:cubic-bezier(.2,.8,.2,1)}
+html, body { margin: 0; padding: 0; }
+body { background: var(--sand); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }

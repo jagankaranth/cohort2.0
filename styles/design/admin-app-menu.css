@@ -1,0 +1,51 @@
+/* Generated from assets/app-menu.css by scripts/design/scope-css.mjs. Scope: .pg-admin */
+/* Cohorts app menu for phones and tablets (under 900px).
+   The top bar keeps the logo and your avatar; a menu button opens the main pages.
+   Replaces the old floating bottom tab bar (.tabs), which crowded the screen. */
+.pg-admin .tabs{display:none!important}
+/* on Your profile (#profile) your initial leaves the top bar (body.ad-onprof, set by admin.js); the menu button keeps its place on the right */
+.pg-admin .ad-onprof .tb .me{display:none!important}
+.pg-admin .ad-onprof .tb .am-btn{margin-left:auto}
+.pg-admin .tb .me[aria-current],.pg-admin .tb .me[hidden]{display:none!important}
+.pg-admin .tb .me[aria-current]~.am-btn,.pg-admin .tb .me[hidden]~.am-btn{margin-left:auto}
+.pg-admin .am-btn{display:none}
+@media (max-width:899px){
+  .pg-admin .tb .wrap{height:64px;gap:12px}
+  .pg-admin .tb .me{margin-left:auto}
+  .pg-admin .tb .av{width:40px;height:40px}
+}
+/* phones: the top bar is only the logo and the menu button; your account is the last row of the menu */
+@media (max-width:599px){
+  .pg-admin .tb .me{display:none}
+  .pg-admin .am-btn{margin-left:auto}
+}
+@media (max-width:899px){
+  .pg-admin .am-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);transition:background .2s}
+  .pg-admin .am-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+  .pg-admin .am-btn .am-x{display:none}
+  .pg-admin .am-btn[aria-expanded="true"] .am-bars{display:none}
+  .pg-admin .am-btn[aria-expanded="true"] .am-x{display:block}
+  .pg-admin .am-btn:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+}
+.pg-admin .am-panel{position:fixed;z-index:39;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top,0px));max-width:520px;margin-left:auto;padding:10px;border-radius:28px;background:var(--ink);color:var(--cream);box-shadow:0 24px 48px -16px rgba(30,26,46,.45);
+  opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .2s,transform .25s var(--ease,ease),visibility 0s .25s}
+.pg-admin .am-panel.on{opacity:1;transform:none;visibility:visible;transition:opacity .2s,transform .25s var(--ease,ease)}
+/* a phone on its side: the open menu scrolls inside itself instead of running off the screen */
+.pg-admin .am-panel{max-height:calc(100dvh - 80px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain}
+.pg-admin .am-panel ul{list-style:none;margin:0;padding:0}
+.pg-admin .am-panel li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 18px;border-radius:20px;
+  font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.005em}
+.pg-admin .am-panel li a:hover{background:rgba(255,247,236,.08)}
+.pg-admin .am-panel li a[aria-current]{background:var(--cream);color:var(--ink)}
+.pg-admin .am-panel li a[aria-current]::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--mint)}
+.pg-admin .am-panel li a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.pg-admin .am-acc{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:8px;padding:0 18px;border-top:1px solid rgba(255,247,236,.14);border-radius:0 0 20px 20px;font-weight:700;font-size:16px}
+.pg-admin .am-acc i{width:36px;height:36px;border-radius:50%;background:var(--lilac);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.pg-admin .am-acc[aria-current]{background:var(--cream);color:var(--ink);border-top-color:transparent;border-radius:20px}
+.pg-admin .am-acc:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:20px}
+.pg-admin .am-out{display:flex;align-items:center;width:100%;min-height:52px;padding:0 18px;border:0;border-radius:20px;background:none;color:inherit;font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer;opacity:.86}
+.pg-admin .am-out:hover{background:rgba(255,247,236,.08);opacity:1}
+.pg-admin .am-out:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;opacity:1}
+@media (min-width:900px){ .pg-admin .am-panel{display:none} }
+@media (prefers-reduced-motion:reduce){ .pg-admin .am-panel,.pg-admin .am-panel.on{transition:none} }
+

@@ -1,0 +1,202 @@
+/* Generated from website/app-account.html by scripts/design/scope-css.mjs. Scope: .pg-account */
+
+/* Cohorts · Your account.
+   Profile, reminders, signing in and deleting the account. The data comes from DATA in the script below. */
+.pg-account{--ink:#1E1A2E;--lilac:#B9AAFF;--cream:#FFF7EC;--sand:#F6EBDA;--mint:#2BD99F;--tom:#FF5A36;--grape:#6B4FF5;--sun:#FFC83D;--muted:#5C5768;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;
+  --g:clamp(16px,3vw,44px);--ease:cubic-bezier(.2,.8,.2,1);--line:rgba(30,26,46,.12);color-scheme:light}
+:where(.pg-account) *{box-sizing:border-box;margin:0;padding:0}
+html:has(.pg-account){-webkit-text-size-adjust:100%}
+.pg-account{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pg-account a{color:inherit;text-decoration:none}
+.pg-account button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pg-account ul,.pg-account ol{list-style:none}
+.pg-account img,.pg-account svg{display:block}
+.pg-account .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pg-account :focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:10px}
+.pg-account .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--cream);font-weight:700}
+.pg-account .skip:focus{top:12px}
+.pg-account .disp{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;text-transform:uppercase;line-height:.86}
+.pg-account .it{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;font-variation-settings:normal}
+.pg-account .wrap{max-width:1280px;margin:0 auto;padding:0 var(--g)}
+
+/* buttons, as on the site */
+.pg-account .btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 8px 0 24px;border-radius:999px;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.pg-account .btn::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill,var(--cream));transform:translateY(102%);transition:transform .5s var(--ease)}
+.pg-account .btn .ar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink);transition:transform .5s var(--ease)}
+.pg-account .btn .ar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pg-account .b-ink{background:var(--ink);color:var(--cream);--fill:var(--cream)}
+@media (hover:hover){ .pg-account .btn:hover::before{transform:none} .pg-account .btn:hover .ar{transform:rotate(-45deg)} .pg-account .b-ink:hover{color:var(--ink)} .pg-account .b-ink:hover{box-shadow:inset 0 0 0 2px var(--ink)}.pg-account .b-ink:hover .ar{background:var(--ink);color:var(--cream)} }
+.pg-account .tl{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.pg-account .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:22px}
+
+/* top bar */
+.pg-account .tb{position:sticky;top:0;z-index:40;background:rgba(246,235,218,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top,0px)}
+.pg-account .tb .wrap{display:flex;align-items:center;gap:24px;height:72px}
+/* the logo, as the brand book draws it: Bubble's body as tall as the h, sitting on the baseline, tail below; gap = a quarter of the body */
+.pg-account .lock{display:inline-flex;align-items:baseline;gap:.16em;padding:7px 0 9px;font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 100,'opsz' 96;font-size:30px;letter-spacing:.012em;line-height:1}
+.pg-account .lock svg{position:relative;top:.262em;width:.924em;height:.964em;flex:none;overflow:visible}
+.pg-account .nav{display:none;gap:4px;margin-left:8px}
+.pg-account .nav a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;transition:background .25s}
+.pg-account .nav a:hover{background:rgba(30,26,46,.06)}
+.pg-account .nav a[aria-current]{background:var(--ink);color:var(--cream)}
+.pg-account .me{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px}
+.pg-account .me span{display:none}
+.pg-account .av{width:42px;height:42px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-weight:800;font-size:15px;font-style:normal}
+/* one tab only: it sits on the right, next to the account button */
+@media (min-width:900px){ .pg-account .nav{display:flex;margin-left:auto} .pg-account .me{margin-left:0} .pg-account .me span{display:inline} }
+/* under 900px the main pages sit in the menu from assets/app-menu.css + .js (no bottom tab bar) */
+
+.pg-account main{padding:clamp(18px,3vw,36px) 0 calc(48px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){ .pg-account main{padding-bottom:80px} }
+
+.pg-account .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);opacity:0;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px;transition:opacity .25s,transform .35s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.pg-account .toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){ .pg-account .toast{bottom:28px} }
+@media (prefers-reduced-motion:reduce){.pg-account *,.pg-account *::before,.pg-account *::after{transition-duration:.01ms!important;animation:none!important}}
+
+
+/* ================= Your account =================
+   Profile and reminders save together from one bar that slides up from the bottom of the window
+   as soon as something changes, and goes away once it's saved or cancelled.
+   Signing in and delete are actions, not settings, so they act straight away.
+   States by URL: #delete opens the confirm dialog, #deleted is the screen after deleting, ?demo=new is someone who just joined. */
+.pg-account .rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:0 0 clamp(18px,2.4vw,28px)}
+.pg-account .rhead h1{font-size:clamp(30px,2.8vw,42px)}
+.pg-account .rhead h1 .it{font-size:1.05em}
+.pg-account .me[aria-current] .av{box-shadow:0 0 0 2.5px var(--ink)}
+.pg-account .ac-grid{display:grid;gap:12px}
+.pg-account .ac-col{display:grid;gap:12px;align-content:start;min-width:0}
+@media (min-width:900px){ .pg-account .ac-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start} }
+.pg-account .ac-card>h2+.ac-lead,.pg-account .ac-card>h2+.ac-acct,.pg-account .ac-card>h2+.ac-sws{margin-top:12px}
+.pg-account .ac-card{border-radius:clamp(24px,2.4vw,34px);background:var(--cream);padding:clamp(20px,2.2vw,30px);min-width:0;scroll-margin-top:90px}
+.pg-account .ac-card.ac-soft{background:rgba(255,247,236,.55)}
+.pg-account .ac-card [hidden]{display:none!important}
+.pg-account .ac-since{font-weight:600;font-size:15px;color:var(--muted)}
+/* who you are, at the top of Profile: it shows what you type */
+.pg-account .ac-id{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px 20px 16px 16px;border-radius:22px;background:var(--lilac)}
+.pg-account .ac-av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-style:normal;font-size:34px;line-height:1;padding-top:3px}
+.pg-account .ac-id p{min-width:0}
+.pg-account .ac-id b{display:block;font-size:clamp(28px,2.6vw,38px);line-height:.92;overflow-wrap:anywhere}
+.pg-account .ac-id span{display:block;margin-top:6px;font-weight:700;font-size:15px;line-height:1.35}
+.pg-account .ac-id span:empty{display:none}
+.pg-account .ac-card>h2{font-family:var(--disp);font-weight:800;font-variation-settings:'wdth' 75,'opsz' 96;text-transform:uppercase;font-size:clamp(26px,2.3vw,34px);line-height:.9}
+.pg-account .ac-lead{margin-top:8px;font-weight:500;font-size:15.5px;line-height:1.45;color:var(--muted);max-width:52ch}
+.pg-account .ac-card form{display:block}
+/* fields */
+.pg-account .ac-f{margin-top:20px;min-width:0;border:0;padding:0}
+.pg-account .ac-f>label,.pg-account .ac-lb{display:block;padding:0;margin-bottom:8px;font-weight:700;font-size:15px;line-height:1.3}
+.pg-account .ac-in{display:block;width:100%;height:52px;padding:0 16px;border:0;border-radius:16px;background:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(30,26,46,.3);font:inherit;font-weight:600;font-size:16.5px;color:var(--ink);transition:box-shadow .2s}
+.pg-account .ac-in::placeholder{color:rgba(30,26,46,.55);font-weight:500}
+.pg-account .ac-in:hover{box-shadow:inset 0 0 0 1.5px rgba(30,26,46,.55)}
+.pg-account .ac-in:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.pg-account .ac-in[readonly]{background:var(--sand);box-shadow:none;cursor:default}
+.pg-account .ac-in[readonly]:focus{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.pg-account .ac-help{margin-top:8px;font-weight:600;font-size:14px;line-height:1.4;color:var(--muted)}
+.pg-account .ac-help b{color:var(--ink)}
+.pg-account .ac-msg{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-weight:700;font-size:14.5px;line-height:1.35}
+.pg-account .ac-msg::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--tom);transform:translateY(-1px)}
+.pg-account .ac-msg:empty{display:none}
+.pg-account .ac-bad .ac-in,.pg-account .ac-bad .ac-in:hover{box-shadow:inset 0 0 0 2.5px var(--tom)}
+.pg-account .ac-bad .ac-in:focus{box-shadow:inset 0 0 0 2.5px var(--ink)}
+/* what do you do: one of three */
+.pg-account .ac-seg{display:flex;flex-wrap:wrap;gap:8px}
+.pg-account .ac-seg label{position:relative;display:inline-flex}
+.pg-account .ac-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pg-account .ac-seg span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(30,26,46,.3);font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.pg-account .ac-seg label:hover span{box-shadow:inset 0 0 0 1.5px rgba(30,26,46,.6)}
+.pg-account .ac-seg input:checked+span{background:var(--ink);color:var(--cream);box-shadow:none}
+.pg-account .ac-seg input:focus-visible+span{outline:3px solid var(--grape);outline-offset:3px}
+/* save row */
+.pg-account .ac-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:24px}
+.pg-account .btn.ac-save{height:52px;padding:0 28px}
+.pg-account .ac-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700;font-size:15.5px;transition:background .25s,color .25s,box-shadow .25s}
+.pg-account .ac-ghost:hover{background:var(--ink);color:var(--cream)}
+.pg-account .ac-del{box-shadow:inset 0 0 0 2px var(--tom)}
+.pg-account .ac-del:hover{background:var(--tom);color:var(--ink)}
+.pg-account .ac-card .ac-ghost{margin-top:18px}
+/* reminders */
+.pg-account .ac-sws{margin-top:6px}
+.pg-account .ac-sw{padding:14px 0;border-top:1.5px solid var(--line)}
+.pg-account .ac-sw:first-child{border-top:0}
+.pg-account .ac-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.pg-account .ac-ri{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:background .25s}
+.pg-account .ac-ri svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg-account .ac-sw:has(.ac-tg input:checked) .ac-ri{background:var(--mint)}
+.pg-account .ac-row label{font-weight:700;font-size:15.5px;line-height:1.3;cursor:pointer}
+.pg-account .ac-sw .ac-help{margin-top:4px;padding:0 72px 0 56px}
+@media (max-width:560px){ .pg-account .ac-row{gap:12px} .pg-account .ac-ri{width:36px;height:36px} .pg-account .ac-ri svg{width:18px;height:18px} .pg-account .ac-sw .ac-help{padding:0 0 0 48px} }
+.pg-account .ac-sw .ac-help a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pg-account .ac-tg{position:relative;flex:none;width:56px;height:34px}
+.pg-account .ac-tg input{position:absolute;left:-6px;top:-6px;width:68px;height:46px;margin:0;opacity:0;cursor:pointer;z-index:1}
+.pg-account .ac-tg i{position:absolute;inset:0;border-radius:99px;background:rgba(30,26,46,.22);transition:background .25s}
+.pg-account .ac-tg i::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--cream);box-shadow:0 1px 3px rgba(30,26,46,.3);transition:transform .3s var(--ease),background .25s}
+.pg-account .ac-tg input:checked+i{background:var(--ink)}
+.pg-account .ac-tg input:checked+i::after{transform:translateX(22px);background:var(--mint)}
+.pg-account .ac-tg input:focus-visible+i{outline:3px solid var(--grape);outline-offset:3px}
+/* sign-in */
+.pg-account .ac-acct{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--sand)}
+.pg-account .ac-acct .ac-g{width:42px;height:42px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.pg-account .ac-acct .ac-g svg{width:19px;height:19px;fill:var(--ink)}
+.pg-account .ac-acct b{display:block;font-weight:700;font-size:15.5px;line-height:1.3}
+.pg-account .ac-acct span{display:block;font-weight:600;font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-account .ac-acct em{font-style:normal;font-weight:700;font-size:14px}
+.pg-account .ac-p{margin-top:14px;font-weight:500;font-size:15.5px;line-height:1.45;max-width:46ch}
+.pg-account .ac-conf{margin-top:12px;font-weight:700;font-size:15px;line-height:1.4}
+.pg-account .ac-conf:empty{display:none}
+/* delete dialog */
+.pg-account .ac-dlg{width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;border:0;border-radius:clamp(24px,2.4vw,34px);background:var(--cream);color:var(--ink);padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px -20px rgba(30,26,46,.45);overflow:auto}
+.pg-account .ac-dlg::backdrop{background:rgba(30,26,46,.5)}
+.pg-account .ac-dlg h2{font-size:clamp(34px,3.4vw,46px)}
+.pg-account .ac-dlg h2 .it{font-size:1.05em}
+.pg-account .ac-list{display:grid;gap:8px;margin-top:12px}
+.pg-account .ac-list li{display:grid;grid-template-columns:8px minmax(0,1fr);gap:12px;font-weight:600;font-size:15.5px;line-height:1.4}
+.pg-account .ac-list li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ink);margin-top:8px}
+.pg-account .ac-red{background:var(--tom);color:var(--ink);--fill:var(--ink)}
+@media (hover:hover){ .pg-account .ac-red:hover{color:var(--cream)} }
+/* after deleting */
+.pg-account.ac-gone .nav,.pg-account.ac-gone .me,.pg-account.ac-gone .am-btn,.pg-account.ac-gone .am-panel{display:none!important}
+@media (max-width:899px){ .pg-account.ac-gone main{padding-bottom:64px} }
+.pg-account .ac-done{max-width:760px;padding:clamp(24px,7vw,96px) 0 clamp(24px,4vw,48px)}
+.pg-account .ac-done h1{font-size:clamp(48px,7.4vw,108px);width:max-content;max-width:calc(100vw - 2*var(--g))}
+.pg-account .ac-done h1 .it{font-size:1.05em}
+.pg-account .ac-done h1:focus{outline:0}
+.pg-account .ac-done p{margin-top:18px;font-weight:500;font-size:18px;line-height:1.5;max-width:46ch}
+.pg-account .ac-done p+p{margin-top:10px}
+.pg-account .ac-done .acts{margin-top:30px}
+@media (prefers-reduced-motion:reduce){ .pg-account .ac-tg i,.pg-account .ac-tg i::after,.pg-account .ac-in,.pg-account .ac-seg span{transition:none} }
+/* one save bar for the page */
+/* while the save bar is up, leave room under the last field so the bar never covers it or its error */
+.pg-account:has(.ac-bar.on) main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+.pg-account .ac-bar{position:fixed;z-index:39;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px 14px;min-height:60px;padding:8px 8px 8px 20px;border-radius:24px;background:var(--cream);box-shadow:0 0 0 2.5px var(--ink),0 16px 32px -14px rgba(30,26,46,.4);
+  --hide:calc(100% + 120px + env(safe-area-inset-bottom,0px));transform:translateY(var(--hide));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.pg-account .ac-bar.on,.pg-account .ac-bar.done{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+.pg-account .ac-bar.done:not(.on) .ac-save{display:none}
+.pg-account .ac-bar [hidden]{display:none!important}
+.pg-account:has(dialog[open]) .ac-bar{visibility:hidden}
+.pg-account .ac-bar-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;line-height:1.3}
+.pg-account .ac-bar-t i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tom)}
+.pg-account .ac-bar-t em{display:none;font-style:normal}
+.pg-account .ac-bar.done .ac-bar-t::before{content:'';flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1A2E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.pg-account .ac-bar .tl{min-height:44px;font-size:15px}
+.pg-account .ac-bar .btn.ac-save{height:44px;padding:0 20px;font-size:15px}
+.pg-account .ac-bar .ac-save[aria-disabled="true"]{background:rgba(30,26,46,.09);color:var(--muted);cursor:default}
+.pg-account .ac-bar .ac-save[aria-disabled="true"]::before{display:none}
+@media (min-width:600px){ .pg-account .ac-bar-t em{display:inline} }
+@media (min-width:900px){ .pg-account .ac-bar{left:50%;right:auto;bottom:24px;width:min(760px,calc(100vw - 48px));transform:translate(-50%,calc(100% + 40px));padding-left:24px}
+  .pg-account .ac-bar.on,.pg-account .ac-bar.done{transform:translateX(-50%)} }
+/* small phones: a little less padding so "Not saved yet" stays on one line beside Cancel and Save */
+@media (max-width:419px){ .pg-account .ac-bar{gap:4px 10px;padding-left:16px} .pg-account .ac-bar-t{gap:8px} .pg-account .ac-bar .btn.ac-save{padding:0 16px} }
+/* room under the last card so the save bar never covers it; the toast sits above the bar while it shows */
+.pg-account main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){ .pg-account main{padding-bottom:130px} }
+.pg-account:has(.ac-bar.on) .toast,.pg-account:has(.ac-bar.done) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){ .pg-account:has(.ac-bar.on) .toast,.pg-account:has(.ac-bar.done) .toast{bottom:104px} }
+/* the official logo: "by rockpaperscissors" under the wordmark (brand book, Logo). Figtree SemiBold at 30% of the wordmark, soft ink (66% of the logo colour), starting under the c; it hangs below the logo box, so the bar keeps its height */
+.pg-account .lock .lw{position:relative}
+.pg-account .lock .lby{position:absolute;left:.02em;top:3.82em;font-family:var(--body,"Figtree",system-ui,sans-serif);font-weight:600;font-style:normal;font-size:.3em;line-height:1;letter-spacing:0;font-variation-settings:normal;text-transform:none;white-space:nowrap;opacity:.66;pointer-events:none;animation:none;transform:none}
+
+/* logo size (2026-12-07): smaller on every width, the user found it too big */
+.pg-account .lock{font-size:26px}
+@media (max-width:640px){ .pg-account .lock{font-size:22px} }
+@media (max-width:389px){ .pg-account .lock{font-size:21px} }
